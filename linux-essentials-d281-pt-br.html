@@ -23,7 +23,7 @@ body{font-family:Inter,'Segoe UI',system-ui,sans-serif}.wrap{width:min(870px,cal
 .cover-title{margin:0 0 .35em;font-size:clamp(2.1rem,5.5vw,3.5rem);letter-spacing:-.055em;line-height:1.08}
 .intro{max-width:62ch;color:var(--muted);margin:0 0 1.7rem}.filters{display:grid;grid-template-columns:1fr 1fr;gap:14px}.filters label{font-size:.86rem;font-weight:650}.filters select{display:block;width:100%;margin-top:5px;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 8px;cursor:pointer}.count-line{font-size:.9rem;color:var(--muted);margin:13px 0 0}.modes{margin:8px 0 20px}.catalog{border-top:1px solid var(--line);padding:5px 0}.catalog-list{display:grid;gap:6px;margin:3px 0 10px;max-height:min(400px,52vh);overflow:auto}.catalog-list button{display:grid;grid-template-columns:8.5em 1fr;gap:5px;text-align:left;align-items:baseline;font-size:.9rem;font-weight:400}.catalog-list b,.source-link a{color:var(--teal);font-weight:650}.catalog-list b{font-size:.83rem}.source-link{margin:.65rem 0 0;font-size:.9rem}.counter{letter-spacing:.015em}.question .counter{padding-bottom:.45rem;border-bottom:1px solid var(--line);margin-bottom:1.15rem}.option{padding-top:12px;padding-bottom:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}footer{line-height:1.6}
 @media(max-width:560px){.filters{grid-template-columns:1fr;gap:8px}.catalog-list button{grid-template-columns:1fr}.wrap{width:calc(100% - 20px)}header .wrap span{font-size:.74rem}}
-.study-tabs{display:flex;gap:5px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.study-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 16px;border-bottom:1px solid var(--line)}
 .study-tabs button{border:0;background:transparent;color:var(--muted);padding:9px 17px;border-radius:5px 5px 0 0;font-weight:650}
 .study-tabs button[aria-selected=true]{color:var(--teal);box-shadow:inset 0 -3px var(--teal);background:var(--soft)}
 .qz-filters{margin-bottom:14px}.qz-filters .intro{margin-bottom:14px}.qz-search{margin-top:12px}.qz-search label{display:block;font-size:.86rem;font-weight:650}.qz-search input{width:100%;margin-top:5px;padding:9px 10px;font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px}
@@ -33,6 +33,9 @@ body{font-family:Inter,'Segoe UI',system-ui,sans-serif}.wrap{width:min(870px,cal
 @media(max-width:580px){#qz-list button{grid-template-columns:1fr}.qz-row{align-items:flex-start}.qz-origin{flex-basis:100%}}
 .qe-setup{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
 .qe-setup h3{margin:0 0 4px}
+.fixed-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;margin:0 0 20px}
+.fixed-forms section{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px}
+.fixed-forms h3,.fixed-forms p{margin:0 0 6px}.fixed-forms button{margin-top:6px}
 .qe-toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:12px}
 .qe-toolbar label,#qe-written label{font-size:.9rem;font-weight:650}
 .qe-toolbar select,#qe-text{display:block;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit;padding:8px 10px;margin-top:4px}
@@ -57,6 +60,7 @@ body{font-family:Inter,'Segoe UI',system-ui,sans-serif}.wrap{width:min(870px,cal
 <div id="study-tabs" class="study-tabs" role="tablist" aria-label="Seções do caderno" hidden>
   <button id="tab-main" role="tab" aria-selected="true" aria-controls="home">Simulados</button>
   <button id="tab-quizlet" role="tab" tabindex="-1" aria-selected="false" aria-controls="quizlet-panel">Quizlet</button>
+  <button id="tab-lpi80" role="tab" tabindex="-1" aria-selected="false" aria-controls="lpi80-panel">LPI 80 principais</button>
 </div>
 <section id="home" role="tabpanel" aria-labelledby="tab-main" class="card" hidden>
 <h2 class="cover-title">Caderno de questões</h2>
@@ -76,15 +80,24 @@ body{font-family:Inter,'Segoe UI',system-ui,sans-serif}.wrap{width:min(870px,cal
 <section id="quizlet-panel" role="tabpanel" aria-labelledby="tab-quizlet" hidden>
   <div id="qz-study">
   <div class="card qz-filters">
-    <h2 class="cover-title">Estudar com o Quizlet</h2>
+    <h2 class="cover-title" id="qz-title">Estudar com o Quizlet</h2>
     <p class="intro" id="qz-overview"></p>
+    <div id="lpi80-forms" hidden>
+      <p class="intro">Dois simulados de 60 minutos cobrem os 80 cartões do <a href="https://quizlet.com/595369674/linux-essentials-lpi-010-160-flash-cards/" target="_blank" rel="noopener noreferrer">conjunto original no Quizlet</a>. Cada questão aparece em um único simulado. A correção usa a pontuação de treino por tópico, com aprovação a partir de 500 pontos.</p>
+      <div class="fixed-forms">
+        <section><h3>Simulado 1</h3><p>Questões 1 a 40</p><button type="button" class="primary" id="lpi80-start-1">Iniciar simulado 1</button></section>
+        <section><h3>Simulado 2</h3><p>Questões 41 a 80</p><button type="button" class="primary" id="lpi80-start-2">Iniciar simulado 2</button></section>
+      </div>
+      <h3>Estudar os cartões</h3>
+    </div>
     <div class="filters">
-      <label>Conjunto<select id="qz-set"></select></label>
+      <label id="qz-set-label">Conjunto<select id="qz-set"></select></label>
+      <label id="lpi80-part-label" hidden>Cartões para estudar<select id="lpi80-part"><option value="">Todos os 80</option><option value="1">Simulado 1 · 1 a 40</option><option value="2">Simulado 2 · 41 a 80</option></select></label>
       <label>Assunto<select id="qz-topic"></select></label>
     </div>
     <div class="qz-search"><label for="qz-query">Buscar nos enunciados</label><input type="search" id="qz-query" placeholder="Comando, caminho ou palavra-chave" autocomplete="off"></div>
-    <div class="qz-row"><label class="qz-check"><input type="checkbox" id="qz-new"> Só questões fora do banco D281</label><label class="qz-check"><input type="checkbox" id="qz-only-marked"> Só marcados para revisão</label><button type="button" id="qz-clear">Limpar filtros</button></div>
-    <section class="qe-setup" aria-labelledby="qe-title">
+    <div class="qz-row"><label id="qz-new-label" class="qz-check"><input type="checkbox" id="qz-new"> Só questões fora do banco D281</label><label class="qz-check"><input type="checkbox" id="qz-only-marked"> Só marcados para revisão</label><button type="button" id="qz-clear">Limpar filtros</button></div>
+    <section class="qe-setup" id="qe-setup" aria-labelledby="qe-title">
       <h3 id="qe-title">Simulado</h3>
       <p class="sub">Sorteie questões dos filtros acima. O gabarito aparece depois da entrega.</p>
       <div class="qe-toolbar"><label for="qe-size">Quantidade de questões<select id="qe-size"></select></label><button id="qe-start" class="primary" type="button">Iniciar simulado</button></div>
@@ -108,7 +121,7 @@ body{font-family:Inter,'Segoe UI',system-ui,sans-serif}.wrap{width:min(870px,cal
   <details id="qz-index" class="catalog"><summary>Escolher um cartão</summary><div id="qz-list" class="catalog-list"></div></details>
   </div>
   <section id="qe-session" hidden aria-label="Simulado do Quizlet">
-    <div class="bar"><b>Simulado do Quizlet</b><span id="qe-clock" class="exam-clock" role="timer" hidden></span><button type="button" id="qe-exit">Voltar aos cartões</button></div>
+    <div class="bar"><b id="qe-session-title">Simulado do Quizlet</b><span id="qe-clock" class="exam-clock" role="timer" hidden></span><button type="button" id="qe-exit">Voltar aos cartões</button></div>
     <section class="card" id="qe-confirm" hidden aria-labelledby="qe-confirm-text">
       <h2 id="qe-confirm-text" tabindex="-1"></h2>
       <div class="actions"><button type="button" id="qe-cancel">Continuar no simulado</button><button type="button" class="primary" id="qe-proceed"></button></div>
@@ -137,6 +150,7 @@ body{font-family:Inter,'Segoe UI',system-ui,sans-serif}.wrap{width:min(870px,cal
     </article>
   </section>
 </section>
+<section id="lpi80-panel" role="tabpanel" aria-labelledby="tab-lpi80" hidden></section>
 <div id="topbar" hidden><div class="bar"><b id="mode"></b><span id="main-clock" class="exam-clock" role="timer" hidden></span><button id="menu">Voltar ao início</button></div><progress id="progress" value="1" max="80" aria-label="Posição no questionário"></progress></div>
 <div id="bank"><section class="question" id="q1" data-topic="Terminal e arquivos" data-original="1" data-domain="2" data-et="38" data-answer="4" aria-labelledby="stem1">
       <div class="counter">Questão 01 de 80</div>
@@ -1249,8 +1263,14 @@ restoreMain(readDraft());
     marks = new Set(Array.isArray(identifiers) ? identifiers.filter(id => groups.has(id)) : []);
   } catch {marks = new Set();}
   const responses = new Map();
-  let entries = [], position = 0, activeTab = 'main', initialized = false;
-  const root = byId('quizlet-panel');
+  let entries = [], position = 0, activeTab = 'main';
+  const tabNames = ['main', 'quizlet', 'lpi80'];
+  const studyViews = new Map();
+  const featuredName = byId('tab-lpi80').textContent;
+  // Both editions use the same 80 cards in the same order.
+  const featuredCards = cards.filter(card => card.set === 1);
+  const forms = [featuredCards.slice(0, 40), featuredCards.slice(40)];
+  const choosePart = byId('lpi80-part');
   const chooseSet = byId('qz-set'), chooseTopic = byId('qz-topic'), query = byId('qz-query');
   const markedFilter = byId('qz-only-marked');
   const onlyNew = byId('qz-new');
@@ -1264,32 +1284,53 @@ restoreMain(readDraft());
     addOption(chooseSet,String(i),title+' ('+count+')');
   });
   byId('qz-overview').textContent = groups.size+' questões em português, reunidas a partir de '+cards.length+' cartões. Questões equivalentes aparecem uma vez, com os números dos cartões originais.';
+  function studyPool() {
+    if (activeTab === 'lpi80') return choosePart.value ? forms[Number(choosePart.value) - 1] : featuredCards;
+    return chooseSet.value === '' ? cards : cards.filter(c => c.set === Number(chooseSet.value));
+  }
   function updateTopics() {
     const current = chooseTopic.value;
-    const source = cards.filter(c => chooseSet.value === '' || c.set === Number(chooseSet.value));
+    const source = studyPool();
     const topics = Array.from(new Set(source.map(c => c.topic))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
     chooseTopic.replaceChildren(); addOption(chooseTopic,'','Todos os assuntos');
     topics.forEach(t => addOption(chooseTopic,t,t));
     if (topics.includes(current)) chooseTopic.value = current;
   }
   function switchTab(name) {
+    if (activeTab === name) return;
+    if (activeTab !== 'main') {
+      studyViews.set(activeTab, {set:chooseSet.value, part:choosePart.value, topic:chooseTopic.value,
+        query:query.value, marked:markedFilter.checked, onlyNew:onlyNew.checked, card:entries[position]?.groupId});
+    }
     activeTab = name;
-    const isQuiz = name === 'quizlet';
-    byId('home').hidden = isQuiz; root.hidden = !isQuiz;
-    for (const tabName of ['main','quizlet']) {
+    for (const tabName of tabNames) {
       const btn = byId('tab-'+tabName), selected = name === tabName;
       btn.setAttribute('aria-selected',String(selected)); btn.tabIndex = selected ? 0 : -1;
+      byId(btn.getAttribute('aria-controls')).hidden = !selected;
     }
-    renderHistory(byId(isQuiz ? 'qe-history' : 'history'));
-    if (isQuiz && !initialized) {updateTopics();filter();initialized = true;}
+    if (name === 'main') {renderHistory(byId('history')); return;}
+    const featured = name === 'lpi80';
+    byId(name+'-panel').append(byId('qz-study'), byId('qe-session'));
+    byId('qz-title').textContent = featured ? featuredName : 'Estudar com o Quizlet';
+    for (const id of ['qz-overview','qz-set-label','qz-new-label','qe-setup']) byId(id).hidden = featured;
+    for (const id of ['lpi80-forms','lpi80-part-label']) byId(id).hidden = !featured;
+    const view = studyViews.get(name) || {};
+    chooseSet.value = view.set || '';
+    choosePart.value = view.part || '';
+    query.value = view.query || '';
+    markedFilter.checked = !!view.marked;
+    onlyNew.checked = !!view.onlyNew;
+    updateTopics(); chooseTopic.value = view.topic || '';
+    filter(view.card); renderHistory(byId('qe-history'));
   }
-  ['main','quizlet'].forEach(name => {
+  tabNames.forEach((name,index) => {
     const button = byId('tab-'+name);
     button.onclick = () => switchTab(name);
     button.onkeydown = e => {
       if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
       e.preventDefault();
-      const target = e.key === 'Home' ? 'main' : e.key === 'End' ? 'quizlet' : activeTab === 'main' ? 'quizlet' : 'main';
+      const next = (index + (e.key === 'ArrowLeft' ? -1 : 1) + tabNames.length) % tabNames.length;
+      const target = e.key === 'Home' ? tabNames[0] : e.key === 'End' ? tabNames.at(-1) : tabNames[next];
       switchTab(target); byId('tab-'+target).focus();
     };
   });
@@ -1300,8 +1341,7 @@ restoreMain(readDraft());
   function filter(preferred) {
     const sought = normalized(query.value.trim());
     const seen = new Set();
-    entries = cards.filter(c => (chooseSet.value === '' || c.set === Number(chooseSet.value))
-      && (!chooseTopic.value || c.topic === chooseTopic.value) && (!sought || c.search.includes(sought))
+    entries = studyPool().filter(c => (!chooseTopic.value || c.topic === chooseTopic.value) && (!sought || c.search.includes(sought))
       && (!onlyNew.checked || !c.bankNumber) && (!markedFilter.checked || marks.has(c.groupId)))
       .filter(c => {
         if (seen.has(c.groupId)) return false;
@@ -1318,7 +1358,7 @@ restoreMain(readDraft());
     const list = byId('qz-list');
     list.replaceChildren(...entries.map((c,i) => {
       const button = document.createElement('button'), number = document.createElement('b'), text = document.createElement('span');
-      button.type='button'; number.textContent=data.sets[c.set][0]+' · '+c.number;
+      button.type='button'; number.textContent=(activeTab === 'lpi80' ? featuredName : data.sets[c.set][0])+' · '+c.number;
       text.textContent=asText(c.prompt); button.append(number,text);
       button.onclick=()=>{byId('qz-index').open=false;go(i);};
       return button;
@@ -1377,6 +1417,11 @@ restoreMain(readDraft());
   function renderSources(c){
     const list=byId('qz-sources');
     list.replaceChildren();
+    if(activeTab === 'lpi80') {
+      const item=document.createElement('li');
+      item.append(linkTo(featuredName,byId('lpi80-forms').querySelector('a').href),' · cartão '+c.number);
+      list.append(item);
+    }
     data.sets.forEach(([name,url],i)=>{
       const occurrences=groups.get(c.groupId).filter(v=>v.set===i);
       if(!occurrences.length)return;
@@ -1399,7 +1444,7 @@ restoreMain(readDraft());
     if (!c) return;
     const state=getState(c);
     byId('qz-position').textContent=(position+1)+' de '+entries.length+' na seleção';
-    byId('qz-origin').textContent=data.sets[c.set][0];
+    byId('qz-origin').textContent=activeTab === 'lpi80' ? featuredName : data.sets[c.set][0];
     byId('qz-label').textContent='Cartão '+c.number+' · '+c.topic;
     byId('qz-question').innerHTML=c.prompt;byId('qz-sample').innerHTML=c.sample||'';
     renderSources(c);
@@ -1442,10 +1487,10 @@ restoreMain(readDraft());
     try{localStorage.setItem(storageKey,JSON.stringify([...marks]));}catch{}
     if(markedFilter.checked)filter(entries[position+1]?.groupId||entries[position-1]?.groupId);else render();
   };
-  chooseSet.onchange=()=>{updateTopics();filter();};
+  chooseSet.onchange=choosePart.onchange=()=>{updateTopics();filter();};
   chooseTopic.onchange=()=>filter();query.oninput=()=>filter();markedFilter.onchange=()=>filter();
   onlyNew.onchange=()=>filter();
-  byId('qz-clear').onclick=()=>{chooseSet.value='';updateTopics();chooseTopic.value='';query.value='';markedFilter.checked=false;onlyNew.checked=false;filter();};
+  byId('qz-clear').onclick=()=>{chooseSet.value='';choosePart.value='';updateTopics();chooseTopic.value='';query.value='';markedFilter.checked=false;onlyNew.checked=false;filter();};
   byId('qz-index').ontoggle=()=>{if(byId('qz-index').open)buildIndex();};
   const examSize = byId('qe-size');
   let requestedSize = '40';
@@ -1494,11 +1539,14 @@ restoreMain(readDraft());
 
   function storeQuizletDraft() {
     if(!attempt || attempt.complete)return;
-    const {run,index,pending,gradingIndex,collection,topic} = attempt;
+    const {run,index,pending,gradingIndex,collection,topic,part} = attempt;
     const items=attempt.items.map(i=>({id:i.card.id,picked:[...i.picked],written:i.written,correct:i.correct}));
-    saveDraft({run,index,pending,gradingIndex,collection,topic,items});
+    saveDraft({run,index,pending,gradingIndex,collection,topic,part,items});
   }
   function enterQuizletExam() {
+    const title = attempt.part ? attempt.collection : 'Simulado do Quizlet';
+    byId('qe-session-title').textContent = title;
+    byId('qe-session').setAttribute('aria-label', title);
     byId('study-tabs').hidden=true;
     byId('qe-review').replaceChildren();
     byId('qz-study').hidden=true;byId('qe-session').hidden=false;
@@ -1510,16 +1558,19 @@ restoreMain(readDraft());
     if(draft?.run?.source!=='quizlet' || !draft.items?.length)return;
     const lookup=new Map(cards.map(c=>[c.id,c]));
     if(!draft.items.every(i=>lookup.has(i.id)))return;
-    switchTab('quizlet');
+    switchTab(draft.part ? 'lpi80' : 'quizlet');
     attempt={...draft,complete:false,items:draft.items.map(i=>({...i,card:lookup.get(i.id),picked:new Set(i.picked)}))};
     enterQuizletExam();
   }
-  function startQuizletExam() {
-    if (!entries.length) return;
+  function startQuizletExam(part) {
+    const questions = part ? forms[part - 1] : drawExam(quizletPlan());
+    if (!questions.length) return;
+    const collection = part ? featuredName+' · Simulado '+part :
+      chooseSet.value === '' ? 'Quizlet' : 'Quizlet · '+data.sets[Number(chooseSet.value)][0];
     attempt = {
-      items: drawExam(quizletPlan()).map(card => ({card, picked: new Set(), written: '', correct: false})),
-      run:newRun('quizlet'), collection: chooseSet.value===''?'Quizlet':'Quizlet · '+data.sets[Number(chooseSet.value)][0],
-      topic:chooseTopic.value || 'Todos os assuntos',
+      items: questions.map(card => ({card, picked: new Set(), written: '', correct: false})),
+      run:newRun('quizlet'), collection, part,
+      topic:part ? 'Todos os assuntos' : chooseTopic.value || 'Todos os assuntos',
       index: 0, pending: [], gradingIndex: 0, complete: false
     };
     storeQuizletDraft();enterQuizletExam();
@@ -1536,7 +1587,7 @@ restoreMain(readDraft());
   function showExamQuestion() {
     const {items, index} = attempt;
     const {card, picked, written} = items[index];
-    byId('qe-position').textContent = 'Questão ' + (index + 1) + ' de ' + items.length;
+    byId('qe-position').textContent = 'Questão ' + (index + 1) + ' de ' + items.length + (attempt.part ? ' · Cartão ' + card.number : '');
     byId('qe-progress').max = items.length;
     byId('qe-progress').value = index + 1;
     byId('qe-question').innerHTML = card.prompt;
@@ -1635,7 +1686,10 @@ restoreMain(readDraft());
     clearDraft();errorFilter(byId('qe-errors'),byId('qe-review'),items);
     showExamPage('qe-result', 'qe-result-title');
   }
-  byId('qe-start').onclick = startQuizletExam;
+  byId('qe-start').onclick = () => startQuizletExam();
+  forms.forEach((_, index) => {
+    byId('lpi80-start-'+(index+1)).onclick = () => startQuizletExam(index+1);
+  });
   byId('qe-exit').onclick = () => {
     if(!tickClock())return;
     if (!attempt.complete && attempt.items.some(hasResponse)) {
@@ -1645,11 +1699,12 @@ restoreMain(readDraft());
     leaveExam();
   };
   function leaveExam() {
+    const startButton = attempt.part ? 'lpi80-start-'+attempt.part : 'qe-start';
     stopClock();clearDraft();attempt = null;
     renderHistory(byId('qe-history'));byId('study-tabs').hidden=false;
     byId('qe-session').hidden = true;
     byId('qz-study').hidden = false;
-    byId('qe-start').focus();
+    byId(startButton).focus();
   }
   restoreQuizlet(readDraft());
 })();
