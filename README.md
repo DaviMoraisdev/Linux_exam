@@ -1,8 +1,14 @@
-# Linux Essentials 010-160 · Simulados em português
+# Linux Essentials 1.6 (010-160) · Simulados em português
 
 [▶ Abrir o simulado de Linux Essentials](https://davimoraisdev.github.io/Linux_exam/linux-essentials-d281-pt-br.html)
 
 Caderno de estudo em português do Brasil para praticar comandos, interpretar saídas do terminal e revisar os fundamentos de Linux. O banco reúne **157 questões distintas**. A aba **LPI 80 principais** organiza 80 delas em dois simulados fixos.
+
+> **Versão do exame**
+>
+> As questões e os simulados deste caderno foram preparados para o **Linux Essentials 1.6 (010-160)**. Segundo a LPI, essa versão ficará disponível até **abril de 2027**. [Cronograma oficial da LPI](https://www.lpi.org/our-certifications/linux-essentials-overview/).
+>
+> Se você vai prestar o **Linux Essentials 2.0 (010-200)**, use este caderno para revisar os fundamentos e guie sua preparação pelos [objetivos oficiais da versão 2.0](https://www.lpi.org/our-certifications/exam-010-objectives/).
 
 ## O que você encontra
 
